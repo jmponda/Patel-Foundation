@@ -158,7 +158,7 @@ const PROJECTS = [
       <h4>Programme lead</h4>
       <p><b>${LEAD.name}</b>, ${LEAD.role}, leads the group of schools.<br>
         Phone <a href="tel:${LEAD.tel}">${LEAD.phone}</a> · Email <a href="mailto:${LEAD.email}">${LEAD.email}</a></p>
-      <p class="note">Teachers at these schools are receiving our <a href="#braille">3D-printed braille learning kit</a> as a training kit.</p>`
+      <p class="note">Teachers at these schools are receiving our <a href="#touchbot">TouchBot robot kit</a> as a training kit.</p>`
   },
   {
     title: "Redcliff ICT Program",
@@ -169,14 +169,15 @@ const PROJECTS = [
     body: `<p>Supported by the Member of Parliament for Redcliff Constituency. The programme starts by training 20 teachers as trainers, then moves on to students.</p><p>Lessons will be both online and in person, held after school hours and during the holidays.</p><p>Ten Redcliff-area schools (seven primary, three secondary) have been selected, led by Schools Inspector Simbarashe Mucharwa. See the Code Clubs &amp; Experience AI project for the full list.</p>`
   },
   {
-    title: "3D-Printed Braille Learning Kit for Teachers",
-    category: "education", icon: "braille", status: "Ongoing",
+    title: "TouchBot: Robot-Building Kit for Teachers",
+    category: "skills", icon: "robot", status: "Ongoing",
     date: "From November 2026", place: "Raspberry Pi programme schools",
-    summary: "A 3D-printable kit that helps students learn braille by touch, issued to teachers as a training kit.",
-    stats: [["10", "schools receiving kits"]], images: [], card: "",
-    body: `<p>We are issuing printed braille learning kits to teachers at the ten target schools of our Raspberry Pi programme, so they can teach braille with something students can hold and feel.</p>
-      <p>Registered educators can also download the 3D print files and the detailed instruction guide, and print more kits.</p>
-      <p><a class="btn btn-primary btn-sm" href="#braille" onclick="document.getElementById('projectModal').close()">Register to download</a></p>`
+    summary: "Teachers build, wire and drive a remote-controlled robot in one session, then teach learners to do the same.",
+    stats: [["10", "schools receiving kits"], ["2", "robot-and-remote pairs per kit"], ["60 min", "first classroom lesson"]],
+    images: ["assets/img/projects/touchbot-robot.jpg"],
+    body: `<p>TouchBot runs on Bambu Lab's CyberBrick system: plug-together electronics, a free set-up app and 3D-printed parts. No soldering and no prior coding are needed to start.</p>
+      <p>We are issuing kits to teachers at the ten target schools of our Raspberry Pi programme as training kits. Each kit has enough parts for two robot-and-remote pairs, so one kit serves two groups of learners.</p>
+      <p><a class="btn btn-primary btn-sm" href="#touchbot" onclick="document.getElementById('projectModal').close()">Register to download the teacher guide</a></p>`
   },
   {
     title: "Partnership with Dzikwa Trust",
@@ -254,7 +255,7 @@ const SVG = {
   scholar: '<path d="M2 8.5l10-5 10 5-10 5z"/><path d="M6 10.5V14c0 1.4 2.7 2.7 6 2.7s6-1.3 6-2.7v-3.5"/><path d="M6 20h12"/><path d="M8 18v4M16 18v4"/>',
   family: '<path d="M3 11l9-7 9 7"/><path d="M5 9.5V21h14V9.5"/><circle cx="9.8" cy="13" r="1.6"/><circle cx="14.6" cy="14" r="1.3"/><path d="M7.5 21v-2.5a2.3 2.3 0 0 1 4.6 0V21M12.8 21v-1.8a1.8 1.8 0 0 1 3.6 0V21"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
-  braille: '<rect x="5" y="2.5" width="14" height="19" rx="3"/><circle cx="9.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="14.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="9.5" cy="12" r="1.3"/><circle cx="14.5" cy="12" r="1.3" fill="currentColor"/><circle cx="9.5" cy="16.5" r="1.3" fill="currentColor"/><circle cx="14.5" cy="16.5" r="1.3"/>',
+  robot: '<rect x="5" y="8" width="14" height="11" rx="2.5"/><circle cx="9.5" cy="13" r="1.4"/><circle cx="14.5" cy="13" r="1.4"/><path d="M10 16.5h4M12 8V5M12 5a1.2 1.2 0 1 0 0-.01M3 12v3M21 12v3"/>',
 };
 const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG[name] || ""}</svg>`;
 const drawIcons = (root = document) => root.querySelectorAll("i[data-icon]:empty").forEach(el => { el.innerHTML = icon(el.dataset.icon); });
@@ -412,12 +413,12 @@ $("#contactForm").addEventListener("submit", e => {
   f.reset();
 });
 
-/* ---- Braille kit registration ----
-   Sends the form to the Google Apps Script set in assets/js/braille-config.js.
+/* ---- TouchBot kit registration ----
+   Sends the form to the Google Apps Script set in assets/js/kit-config.js.
    The script stores the registration and emails a private download link.   */
 (() => {
-  const f = $("#brailleForm"); if (!f) return;
-  const note = $("#brailleNote"), sel = f.elements.school, other = $("#bk-other-wrap");
+  const f = $("#kitForm"); if (!f) return;
+  const note = $("#kitFormNote"), sel = f.elements.school, other = $("#bk-other-wrap");
   sel.innerHTML = `<option value="">Select your school…</option>
     <optgroup label="Primary">${SCHOOLS.primary.map(s => `<option>${s} Primary</option>`).join("")}</optgroup>
     <optgroup label="Secondary">${SCHOOLS.secondary.map(s => `<option>${s} Secondary</option>`).join("")}</optgroup>
@@ -442,8 +443,8 @@ $("#contactForm").addEventListener("submit", e => {
     });
     if (!ok) return say("Please complete every field: name, a valid email, phone number, gender and school.", true);
 
-    const api = window.BRAILLE_API;
-    if (!api) return say(`Downloads open soon. In the meantime, email ${SITE.email} to request the files.`, true);
+    const api = window.KIT_API;
+    if (!api) return say(`Downloads open soon. In the meantime, email ${SITE.email} to request the teacher guide.`, true);
 
     const btn = f.querySelector("button[type=submit]");
     btn.disabled = true; say("Sending…");
@@ -457,7 +458,7 @@ $("#contactForm").addEventListener("submit", e => {
       const out = await res.json();
       if (!out.ok) throw new Error(out.error || "failed");
       f.reset(); other.hidden = true;
-      say(`Thank you. We've sent a confirmation link to ${payload.email}. Open it to download the files (check your spam folder too).`);
+      say(`Thank you. We've sent a confirmation link to ${payload.email}. Open it to download the teacher guide (check your spam folder too).`);
     } catch (err) {
       say(err.message && err.message !== "failed" && !/fetch|json/i.test(err.message)
         ? err.message : `Something went wrong. Please try again, or email ${SITE.email}.`, true);
