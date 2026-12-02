@@ -15,8 +15,9 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://patel.africa/assets/img/og-image.jpg" />
-  <meta name="theme-color" content="#1F4D3A" />
-  <link rel="icon" href="assets/img/favicon.png" />
+  <meta name="theme-color" content="#1B5E32" />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -27,14 +28,15 @@
   <header class="site-header" id="top">
     <div class="container nav-wrap">
       <a href="#top" class="brand" aria-label="Patel Foundation home">
-        <img src="assets/img/logo.png" alt="Patel Foundation" width="485" height="167" />
+        <img class="brand-badge" src="assets/img/badge-128.png" alt="" width="128" height="128" />
+        <span class="brand-name"><b>Patel</b><small>Foundation</small></span>
       </a>
       <nav class="nav" id="nav" aria-label="Main">
         <a href="#about">About</a>
         <a href="#approach">Approach</a>
         <a href="#projects">Projects</a>
         <a href="#recent">Recent projects</a>
-        <a href="#braille">Braille kit</a>
+        <a href="#touchbot">TouchBot kit</a>
         <a href="#contact">Contact</a>
         <a href="#donate" class="btn btn-primary btn-sm">Donate</a>
       </nav>
@@ -58,7 +60,7 @@
           </div>
         </div>
         <div class="hero-visual">
-          <div class="tree-orb"><img src="assets/img/icon.png" alt="" /></div>
+          <div class="tree-orb"><img src="assets/img/emblem.png" alt="Patel Foundation emblem: a baobab tree with a family at its heart" width="452" height="452" /></div>
           <div class="float-card fc1"><strong data-count="730">730</strong><span>eye screenings for staff &amp; families</span></div>
           <div class="float-card fc2"><strong data-count="60" data-prefix="~">~60</strong><span>education bursaries</span></div>
           <div class="float-card fc3"><strong data-count="166">166</strong><span>dental extractions in Chivi</span></div>
@@ -147,7 +149,7 @@
             <a class="leaf t-enterprise" href="#projects">Entrepreneurship</a>
             <a class="leaf t-partners" href="#partners">Partnerships</a>
           </div>
-          <div class="trunk-img"><img src="assets/img/icon.png" alt="Patel Foundation tree with roots" /></div>
+          <div class="trunk-img"><img src="assets/img/badge.png" alt="Patel Foundation baobab tree with roots" width="334" height="334" /></div>
           <div class="roots" role="tablist" aria-label="Our values">
             <button class="root active" role="tab" aria-selected="true" data-root="impact">Impact</button>
             <button class="root" role="tab" aria-selected="false" data-root="partnership">Partnership</button>
@@ -261,35 +263,42 @@
           <li class="timeline-item t-partners"><span class="when">May 2026</span><div><span class="t-state done">Secured</span><h3>Raspberry Pi Foundation letter of intent</h3><p>Support for a pilot to set up Code Clubs and deliver Experience AI across three regions, with the Ministries of Energy, Education and ICT.</p></div></li>
           <li class="timeline-item t-education"><span class="when">Jul 2026</span><div><span class="t-state start">Programme start</span><h3>July Community Challenge</h3><p>Young people use ICT and AI to solve problems facing communities across Africa.</p></div></li>
           <li class="timeline-item t-enterprise"><span class="when">Q3 2026</span><div><span class="t-state start">In progress</span><h3>Apply ICT in Marketing · Sustainable Energy &amp; Electrical Training</h3><p>Hands-on courses with students in digital marketing and in energy and electrical skills.</p></div></li>
-          <li class="timeline-item t-education"><span class="when">Nov 2026</span><div><span class="t-state done">Selected</span><h3>Raspberry Pi programme target schools</h3><p>Seven primary schools (Mafidhi, Redcliff, Dambudzo, R J Davies, Torwood, Rutendo and George Hill) and three secondary schools (Drake, Batanai and Rutendo), led by Schools Inspector Simbarashe Mucharwa. Teachers receive our <a href="#braille">3D-printed braille learning kit</a>.</p></div></li>
+          <li class="timeline-item t-education"><span class="when">Nov 2026</span><div><span class="t-state done">Selected</span><h3>Raspberry Pi programme target schools</h3><p>Seven primary schools (Mafidhi, Redcliff, Dambudzo, R J Davies, Torwood, Rutendo and George Hill) and three secondary schools (Drake, Batanai and Rutendo), led by Schools Inspector Simbarashe Mucharwa. Teachers receive our <a href="#touchbot">TouchBot robot kit</a>.</p></div></li>
           <li class="timeline-item t-community is-upcoming"><span class="when">H2 2026</span><div><span class="t-state mob">Mobilisation</span><h3>Redcliff ICT Program · Dzikwa Trust partnership</h3><p>20 teachers trained as trainers in Redcliff, then primary and secondary students. A new youth programme with Dzikwa Trust in Norton, Harare.</p></div></li>
         </ol>
       </div>
     </section>
 
-    <!-- ============ BRAILLE KIT ============ -->
-    <section class="section alt braille" id="braille" aria-labelledby="brailleTitle">
-      <div class="container"><div class="theme-frame t-education"><span class="theme-label">Education &amp; skills</span>
-        <div class="braille-grid">
+    <!-- ============ TOUCHBOT TEACHER KIT (registration-gated download) ============ -->
+    <section class="section alt kit" id="touchbot" aria-labelledby="touchbotTitle">
+      <div class="container"><div class="theme-frame t-education"><span class="theme-label">Skills &amp; ICT</span>
+        <div class="kit-grid">
           <div>
-            <p class="eyebrow">Teacher resources</p>
-            <h2 id="brailleTitle">3D-printed braille learning kit</h2>
-            <p class="braille-word" aria-hidden="true">⠠⠃⠗⠁⠊⠇⠇⠑</p>
-            <p>A kit that helps students learn braille by touch. You print it on a 3D printer and use it in class so learners can feel each letter as they learn it.</p>
-            <p>We are issuing printed kits to teachers at the ten target schools of our <a href="#projects">Raspberry Pi programme</a> as training kits. Any educator can register to download the print files and the detailed instruction guide.</p>
-            <ul class="kit-facts">
-              <li><i data-icon="braille"></i><div><b>What it is</b><span>A 3D-printable braille learning kit for the classroom.</span></div></li>
-              <li><i data-icon="school"></i><div><b>Who it's for</b><span>Teachers and schools teaching braille, starting with our programme schools.</span></div></li>
-              <li><i data-icon="book"></i><div><b>What you download</b><span>The 3D print file and the detailed instructions (PDF).</span></div></li>
+            <p class="eyebrow">Teacher training kit · ICT &amp; Experience AI</p>
+            <h2 id="touchbotTitle">TouchBot: build it, wire it, drive it</h2>
+            <p>TouchBot lets a teacher build, wire and drive a working remote-controlled robot in one session, then teach learners to do the same. No soldering and no prior coding are needed to start.</p>
+            <p>It runs on Bambu Lab's CyberBrick system: plug-together electronics, a free set-up app and 3D-printed parts. We are issuing kits to teachers at the ten target schools of our <a href="#projects">Raspberry Pi programme</a>, and any educator can register to download the teacher guide.</p>
+            <ul class="kit-stats">
+              <li><b>2</b><span>robot-and-remote pairs per kit</span></li>
+              <li><b>10</b><span>channels for motors, servos and lights</span></li>
+              <li><b>~10 m</b><span>radio control range</span></li>
+              <li><b>60 min</b><span>first classroom lesson</span></li>
             </ul>
+            <div class="kit-guide">
+              <img src="assets/img/touchbot-guide-cover.jpg" alt="Cover of the TouchBot Teacher Kit guide" width="600" height="850" loading="lazy" />
+              <div>
+                <b>What you download</b>
+                <p>The <i>TouchBot Teacher Kit</i> (PDF, 8 pages): what's in the box, how it works, first build, pairing in the CyberBrick app, a 60-minute first lesson, safety and troubleshooting.</p>
+              </div>
+            </div>
             <ol class="kit-steps">
               <li><b>Register</b> with the short form.</li>
               <li><b>Confirm</b> using the link we email you.</li>
-              <li><b>Download</b> the print file and the PDF guide.</li>
+              <li><b>Download</b> the teacher guide (PDF).</li>
             </ol>
           </div>
 
-          <form class="form" id="brailleForm" novalidate>
+          <form class="form" id="kitForm" novalidate>
             <h3>Register to download</h3>
             <label for="bk-name">Full name<input id="bk-name" name="name" required autocomplete="name" /></label>
             <div class="row">
@@ -310,7 +319,7 @@
             <label for="bk-other" id="bk-other-wrap" hidden>School name<input id="bk-other" name="otherSchool" autocomplete="organization" /></label>
             <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
             <button class="btn btn-primary" type="submit">Send me the download link</button>
-            <p class="form-note" id="brailleNote" role="status"></p>
+            <p class="form-note" id="kitFormNote" role="status"></p>
             <p class="form-fine">We use your details only to send your download link and to report on the programme. We do not share them.</p>
           </form>
         </div>
@@ -494,7 +503,7 @@
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <img src="assets/img/logo.png" alt="Patel Foundation" class="footer-logo" />
+      <img src="assets/img/emblem-160.png" alt="Patel Foundation" class="footer-logo" width="160" height="160" loading="lazy" />
       <p>Patel Foundation Trust · Established 2016<br>Trust No: MA 0001295/2016 · <a href="mailto:impact@patel.it">impact@patel.it</a></p>
       <p class="copy">© <span id="year">2026</span> Patel Foundation Trust. All rights reserved.</p>
     </div>
@@ -522,7 +531,7 @@
     <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo">›</button>
   </dialog>
 
-  <script src="assets/js/braille-config.js"></script>
+  <script src="assets/js/kit-config.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

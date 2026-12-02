@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TouchBot teacher kit download | Patel Foundation Trust</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#1B5E32" />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="kit-page">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="./" class="brand" aria-label="Patel Foundation home">
+        <img class="brand-badge" src="assets/img/badge-128.png" alt="" width="128" height="128" />
+        <span class="brand-name"><b>Patel</b><small>Foundation</small></span>
+      </a>
+    </div>
+  </header>
+
+  <main class="t-education">
+    <div class="container">
+      <section class="card kit-card theme-card" aria-live="polite">
+        <p class="eyebrow">TouchBot teacher kit</p>
+        <h2 id="kitTitle">Checking your link…</h2>
+        <p id="kitMsg">One moment while we confirm your registration.</p>
+        <ul class="kit-files" id="kitFiles" hidden></ul>
+        <p class="form-note" id="kitNote" role="status"></p>
+        <p class="form-fine" id="kitFine" hidden>This link is personal to you. Please don't forward it: colleagues can register for their own at <a href="./#touchbot">patel.africa</a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>Patel Foundation Trust · <a href="mailto:impact@patel.it">impact@patel.it</a></p></div>
+  </footer>
+
+  <script src="assets/js/kit-config.js"></script>
+  <script>
+  (() => {
+    const api = window.KIT_API;
+    const t = new URLSearchParams(location.search).get("t") || "";
+    const $ = id => document.getElementById(id);
+    const fail = (h, m) => { $("kitTitle").textContent = h; $("kitMsg").innerHTML = m; };
+    const again = 'You can <a href="./#touchbot">register again</a> to get a new link, or email <a href="mailto:impact@patel.it">impact@patel.it</a>.';
+    const size = b => b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+
+    if (!api) return fail("Downloads are not open yet", "Please email <a href=\"mailto:impact@patel.it\">impact@patel.it</a> to request the files.");
+    if (!/^[A-Za-z0-9-]{20,}$/.test(t)) return fail("This link is incomplete", "Please open the full link from your confirmation email. " + again);
+
+    fetch(`${api}?action=verify&t=${encodeURIComponent(t)}`)
+      .then(r => r.json())
+      .then(out => {
+        if (!out.ok) return fail("This link can't be used", (out.error || "It may have expired.") + " " + again);
+        $("kitTitle").textContent = `Welcome, ${out.name.split(" ")[0]}`;
+        $("kitMsg").textContent = "Your email is confirmed. Download the teacher guide below.";
+        const list = $("kitFiles");
+        list.innerHTML = out.files.map(f => `<li><div><b>${f.label}</b><small>${f.name} · ${size(f.size)}</small></div>
+          <button class="btn btn-primary btn-sm" data-f="${f.index}">Download</button></li>`).join("");
+        list.hidden = false; $("kitFine").hidden = false;
+        list.addEventListener("click", e => {
+          const b = e.target.closest("button[data-f]"); if (!b) return;
+          b.disabled = true; const label = b.textContent; b.textContent = "Preparing…"; $("kitNote").textContent = "";
+          fetch(`${api}?action=file&t=${encodeURIComponent(t)}&f=${b.dataset.f}`)
+            .then(r => r.json())
+            .then(file => {
+              if (!file.ok) throw new Error(file.error);
+              const bytes = Uint8Array.from(atob(file.data), c => c.charCodeAt(0));
+              const url = URL.createObjectURL(new Blob([bytes], { type: file.mime }));
+              const a = Object.assign(document.createElement("a"), { href: url, download: file.name });
+              document.body.appendChild(a); a.click(); a.remove();
+              setTimeout(() => URL.revokeObjectURL(url), 60000);
+            })
+            .catch(err => { $("kitNote").style.color = "#a4321f"; $("kitNote").textContent = err.message || "Download failed. Please try again."; })
+            .finally(() => { b.disabled = false; b.textContent = label; });
+        });
+      })
+      .catch(() => fail("We couldn't check your link", "Please check your connection and reload this page. " + again));
+  })();
+  </script>
+</body>
+</html>
